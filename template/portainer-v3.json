@@ -10130,11 +10130,6 @@
 				"default": "true",
 				"label": "ANALYTICS_DISABLED",
 				"name": "ANALYTICS_DISABLED"
-				},
-				{
-				"default": "true",
-				"label": "ALLOW_INSECURE_CALLBACK_URLS",
-				"name": "ALLOW_INSECURE_CALLBACK_URLS"	
 				}	
 				],
 			"ports": [
