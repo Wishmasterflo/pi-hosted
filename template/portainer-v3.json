@@ -10146,9 +10146,13 @@
     		"type": 1,
 			"volumes": [
 				{
+				"bind": "/portainer/Config/pocketid/cache",
+				"container": "/app/cache"
+				},
+				{
 				"bind": "/portainer/Config/pocketid/data",
 				"container": "/app/data"
-				}
+				}	
 			],
 			"note": "<b>Please run /tools/install_pocketid.sh before installing this Docker Container! Create an admin account on https://your-app-url/setup</b>"
 		},
