@@ -2594,26 +2594,6 @@
 			"id": 63,
 			"type": 3,
 			"env": [
-      	   {
-          "label": "IP_ADDRESS",
-          "name": "IP_ADDRESS",
- 	  	  "default": "172.30.0.2"
-           },
-           {
-          "label": "SUBNET",
-          "name": "SUBNET",
-          "default": "172.30.0.0/16"
-          },
-          {
-          "label": "PORT",
-          "name": "PORT",
-          "default": "8080:8080/tcp"
-          },
-          {
-          "label": "SQL_HOST_IP",
-          "name": "SQL_HOST_IP",
-          "default": "172.30.0.3"
-          },
           {
           "label": "MYSQL_USER",
           "name": "MYSQL_USER",
