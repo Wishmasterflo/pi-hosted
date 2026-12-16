@@ -1,29 +1,8 @@
-version: "3"
-
 services:
   guacd:
     container_name: guacd
     image: guacamole/guacd:1.6.0
     restart: unless-stopped
-    networks:
-      guac-net:
-        ipv4_address: ${IP_ADDRESS}
-
-  guacweb:
-    container_name: guac_web
-    image: guacamole/guacamole:1.6.0
-    restart: unless-stopped
-    ports:
-      - "${PORT}"
-    environment:
-      MYSQL_DATABASE: guacamole_db
-      MYSQL_HOSTNAME: ${SQL_HOST_IP}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
-      MYSQL_USER: ${MYSQL_USER}
-      GUACD_HOSTNAME: guacd
-    depends_on:
-      - guacamole_sql
-      - guacd
     networks:
       - guac-net
 
@@ -32,20 +11,41 @@ services:
     image: mysql:latest
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}         
+      MYSQL_DATABASE: guacamole_db             
+      MYSQL_USER: ${MYSQL_USER}               
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     volumes:
       - /portainer/Config/guacamole:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$$MYSQL_ROOT_PASSWORD\""]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s                        
     networks:
-      guac-net:
-        ipv4_address: ${SQL_HOST_IP}
+      - guac-net
 
-volumes:
-  dbdata:
+  guacweb:
+    container_name: guac_web
+    image: guacamole/guacamole:1.6.0
+    restart: unless-stopped
+    ports:
+      - "8082:8080"
+    environment:
+      MYSQL_DATABASE: guacamole_db
+      MYSQL_HOSTNAME: guacamole_sql           
+      MYSQL_USERNAME: ${MYSQL_USER}           
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      GUACD_HOSTNAME: guacd
+    depends_on:
+      guacamole_sql:
+        condition: service_healthy            
+      guacd:
+        condition: service_started
+    networks:
+      - guac-net
 
 networks:
   guac-net:
     driver: bridge
-    ipam:
-      driver: default
-      config:
-        - subnet: ${SUBNET}
