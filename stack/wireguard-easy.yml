@@ -4,7 +4,6 @@ services:
       # Change this to your host's public address
       - HOST=${WG_HOST}
       - DISABLE_IPV6=true
-      - PORT=${WG_PORT}
       - INSECURE=false
 
     image: ghcr.io/wg-easy/wg-easy:15
