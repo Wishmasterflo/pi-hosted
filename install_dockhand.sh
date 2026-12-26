@@ -29,6 +29,7 @@ sudo docker run -d \
     --restart=unless-stopped \
     -v /var/run/docker.sock:/var/run/docker.sock \
     -v /portainer/Config/dockhand:/app/data \
+    -v /portainer/Backups:/backup \
     -e PUID=1000 \
     -e PGID=1000 \
     fnsys/dockhand:latest || error "Failed to run Dockhand docker image!"
