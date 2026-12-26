@@ -17,12 +17,8 @@ function check_internet() {
 
 check_internet
 
-sudo mkdir -p /portainer/Config/dockhand || error "Failed to create the Dockhand Config Folder"
-sudo mkdir -p /portainer/Config/dockhand/stacks || error "Failed to create the Dockhand Config Folder"
-
-sudo chown -R 1000:1000 /portainer/Config/dockhand/stacks
-
-sudo docker pull fnsys/dockhand:latest || error "Failed to pull latest Portainer docker image!"
+docker stop dockhand 
+docker rm dockhand 
 sudo docker run -d \
     -p 3003:3000 \
     --name=dockhand \
@@ -32,4 +28,4 @@ sudo docker run -d \
     -v /portainer/Backups:/backup \
     -e PUID=1000 \
     -e PGID=1000 \
-    fnsys/dockhand:latest || error "Failed to run Dockhand docker image!"
+    fnsys/dockhand:latest
