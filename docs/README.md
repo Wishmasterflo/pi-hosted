@@ -85,7 +85,11 @@ cd pi-hosted
 cd pi-hosted
 ./install_dockand.sh 
 ```
-
+### Redeploy Dockhand
+```
+cd pi-hosted
+./redeploy_dockhand.sh
+```
 ### Login to Portainer to update the App Template.
 
 Goto https://pi-ip:9443 and create a new Username/password to login.
